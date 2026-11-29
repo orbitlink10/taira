@@ -31,6 +31,10 @@ function get_uploaded_image($path){
 
     function get_option($option_key = ''){
       $get = \App\Models\Option::where('option_key', $option_key)->first();
+      // The storefront needs a real theme name even before options are seeded.
+      if ($option_key === 'theme' && (!$get || trim((string) $get->option_value) === '')) {
+        return 'lucare';
+      }
       if($get) {
         return $get->option_value;
       }
